@@ -1,4 +1,4 @@
-import { apiRequest } from "./client";
+import { apiRequest } from './client';
 
 export interface RegisterInput {
   name: string;
@@ -8,9 +8,11 @@ export interface RegisterInput {
 
 export interface RegisteredUser {
   id: string;
+  name: string;
   email: string;
+  status: 'unverified' | 'active' | 'blocked';
 }
 
 export function register(input: RegisterInput) {
-  return apiRequest<RegisteredUser>('/test-register', input);
+  return apiRequest<RegisteredUser>('/auth/register', input);
 }

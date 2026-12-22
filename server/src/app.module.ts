@@ -4,17 +4,21 @@ import { existsSync } from 'fs';
 import { dirname, join } from 'path';
 import { fileURLToPath } from 'url';
 import { AppController } from './app.controller.js';
-import { PrismaService } from './prisma.service.js';
+import { PrismaModule } from './prisma/prisma.module.js';
+import { AuthModule } from './auth/auth.module.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 const clientDist = join(__dirname, '..', '..', 'client', 'dist');
 
 @Module({
-  imports: existsSync(clientDist)
-    ? [ServeStaticModule.forRoot({ rootPath: clientDist, exclude: ['/api/{*splat}'] })]
-    : [],
+  imports: [
+    ...(existsSync(clientDist)
+      ? [ServeStaticModule.forRoot({ rootPath: clientDist, exclude: ['/api/{*splat}'] })]
+      : []),
+    PrismaModule,
+    AuthModule,
+  ],
   controllers: [AppController],
-  providers: [PrismaService],
 })
 export class AppModule {}
