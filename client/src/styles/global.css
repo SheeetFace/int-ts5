@@ -1,0 +1,10 @@
+body {
+  margin: 0;
+  background-color: var(--mantine-color-gray-0);
+}
+*,
+*::before,
+*::after {
+  transition: none !important;
+  animation: none !important;
+}
