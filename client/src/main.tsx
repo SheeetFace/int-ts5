@@ -6,6 +6,8 @@ import '@mantine/core/styles.css';
 import './styles/global.css';
 import { App } from './App';
 import { queryClient } from './api/queryClient';
+import '@mantine/dates/styles.css';
+import 'mantine-react-table/styles.css';
 
 const theme = createTheme({
   fontFamily: 'Roboto, sans-serif',
