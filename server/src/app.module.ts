@@ -6,6 +6,7 @@ import { fileURLToPath } from 'url';
 import { AppController } from './app.controller.js';
 import { PrismaModule } from './prisma/prisma.module.js';
 import { AuthModule } from './auth/auth.module.js';
+import { UserModule } from './users/user.module.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -18,6 +19,7 @@ const clientDist = join(__dirname, '..', '..', 'client', 'dist');
       : []),
     PrismaModule,
     AuthModule,
+    UserModule,
   ],
   controllers: [AppController],
 })
