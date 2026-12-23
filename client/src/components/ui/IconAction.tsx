@@ -1,16 +1,18 @@
-import type { ReactNode } from 'react';
-import { ActionIcon, Tooltip, type ActionIconProps } from '@mantine/core';
+import type { MouseEventHandler, ReactNode } from 'react';
+import { ActionIcon, Tooltip } from '@mantine/core';
 
-interface IconActionProps extends ActionIconProps {
+interface IconActionProps {
   label: string;
+  disabled?: boolean;
+  onClick?: MouseEventHandler<HTMLButtonElement>;
   children: ReactNode;
 }
 
-export function IconAction({ label, children, ...props }: IconActionProps) {
+export function IconAction({ label, disabled, onClick, children }: IconActionProps) {
   return (
     <Tooltip label={label}>
       <span style={{ display: 'inline-flex' }}>
-        <ActionIcon variant="default" size="lg" {...props}>
+        <ActionIcon variant="default" size="lg" disabled={disabled} onClick={onClick}>
           {children}
         </ActionIcon>
       </span>
