@@ -1,4 +1,4 @@
-import { Body, Controller, Get, HttpCode, Post, Res } from '@nestjs/common';
+import { Body, Controller, Get, HttpCode, Post, Query, Res } from '@nestjs/common';
 import { AuthService } from './auth.service.js';
 import { RegisterDto } from './dto/register.dto.js';
 import { LoginDto } from './dto/login.dto.js';
@@ -32,5 +32,12 @@ export class AuthController {
   @HttpCode(204)
   signOut(@Res({ passthrough: true }) response: Response) {
     this.authService.signOut(response);
+  }
+
+  @Public()
+  @Get('verify')
+  async verify(@Query('token') token: string, @Res() res: Response) {
+    const ok = await this.authService.verify(token);
+    return res.redirect(`/login?verified=${ok ? 'ok' : 'invalid'}`);
   }
 }

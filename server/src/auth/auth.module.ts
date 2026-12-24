@@ -4,6 +4,7 @@ import { JwtModule } from '@nestjs/jwt';
 import { AuthController } from './auth.controller.js';
 import { AuthService } from './auth.service.js';
 import { SessionGuard } from './session.guard.js';
+import { EmailVerificationModule } from '../email-verification/email-verification.module.js';
 
 @Module({
   imports: [
@@ -11,6 +12,7 @@ import { SessionGuard } from './session.guard.js';
       secret: process.env.JWT_SECRET,
       signOptions: { expiresIn: '7d' },
     }),
+    EmailVerificationModule,
   ],
   controllers: [AuthController],
   providers: [AuthService, { provide: APP_GUARD, useClass: SessionGuard }],
